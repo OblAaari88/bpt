@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BohPTS — Interlude x20 Dark & Light | Онлайн 20 000+ | Без зеркал</title>
-    <meta name="description" content="BohPTS — легендарный сервер Lineage 2 Interlude x20 с плавным переходом в High Five. Два сервера Dark & Light. Онлайн более 20 000 игроков. Работает без зеркал. Новый клиент Samurai, эпики, PvP и стабильность. Регистрация и скачать клиент.">
-    <meta name="keywords" content="BohPTS, Lineage 2, Interlude x20, High Five, Dark Light, сервер L2, L2 PTS, онлайн 20000, без зеркал, скачать клиент L2, регистрация BohPTS">
+    <meta name="description" content="BohPTS — легендарный сервер Lineage 2 Interlude x20 с плавным переходом в High Five. Два сервера Dark & Light. Онлайн более 20 000 игроков. Работает без зеркал. Регистрация и личный кабинет — в защищённом лаунчере. Новый клиент Samurai.">
+    <meta name="keywords" content="BohPTS, Lineage 2, Interlude x20, High Five, Dark Light, сервер L2, L2 PTS, онлайн 20000, без зеркал, скачать лаунчер BohPTS, регистрация BohPTS">
     <meta name="robots" content="index, follow">
     <meta name="author" content="BohPTS">
     <meta property="og:title" content="BohPTS — Interlude x20 Dark & Light | Онлайн 20 000+">
-    <meta property="og:description" content="Легендарный сервер Lineage 2. Онлайн более 20 000 игроков. Работает без зеркал. Два сервера Dark & Light, новый клиент Samurai, поэтапный High Five.">
+    <meta property="og:description" content="Легендарный сервер Lineage 2. Онлайн более 20 000 игроков. Работает без зеркал. Регистрация и личный кабинет перенесены в лаунчер для защиты от блокировок.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://bohpts.ru/">
     <meta property="og:image" content="https://bohpts.ru/YCH4YfxJz4VGrdOpXWFGOLE3Q1uQcZcn7Vl1K1ri.webp">
@@ -29,19 +29,13 @@
             --accent-light: #c41e3a;
             --text: #e8e6e3;
             --text-muted: #a0a0a8;
-            --glass: rgba(15, 15, 25, 0.75);
-            --glass-border: rgba(212, 175, 55, 0.25);
+            --glass: rgba(15, 15, 25, 0.78);
+            --glass-border: rgba(212, 175, 55, 0.28);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
 
         body {
             font-family: 'Rajdhani', sans-serif;
@@ -62,7 +56,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            transition: opacity 0.8s ease, visibility 0.8s ease;
+            transition: opacity 0.9s ease, visibility 0.9s ease;
         }
 
         #preloader.hide {
@@ -81,27 +75,37 @@
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            animation: shine 2.5s linear infinite, appear 1.2s ease-out forwards;
+            animation: shine 2.5s linear infinite, appear 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
             opacity: 0;
-            transform: scale(0.6) translateY(30px);
-            text-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
+            transform: scale(0.5) translateY(40px);
             position: relative;
+            filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.5));
+        }
+
+        .preloader-logo::before {
+            content: 'BohPTS';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shine 2.5s linear infinite;
+            opacity: 0.6;
         }
 
         .preloader-logo::after {
             content: '';
             position: absolute;
-            inset: -20px;
-            background: radial-gradient(circle, rgba(212,175,55,0.15) 0%, transparent 70%);
+            inset: -30px;
+            background: radial-gradient(circle, rgba(212,175,55,0.2) 0%, transparent 65%);
             animation: pulse-glow 2s ease-in-out infinite;
             z-index: -1;
         }
 
         @keyframes appear {
-            to {
-                opacity: 1;
-                transform: scale(1) translateY(0);
-            }
+            to { opacity: 1; transform: scale(1) translateY(0); }
         }
 
         @keyframes shine {
@@ -109,50 +113,72 @@
         }
 
         @keyframes pulse-glow {
-            0%, 100% { opacity: 0.5; transform: scale(1); }
-            50% { opacity: 1; transform: scale(1.1); }
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.15); }
         }
 
         .preloader-loading {
-            margin-top: 2rem;
+            margin-top: 2.2rem;
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.1rem;
-            letter-spacing: 0.4em;
+            font-size: 1.05rem;
+            letter-spacing: 0.45em;
             color: var(--gold);
             opacity: 0;
-            animation: fadeIn 0.8s ease 0.8s forwards, blink 1.2s ease-in-out 1.5s infinite;
+            animation: fadeIn 0.8s ease 0.9s forwards, blink 1.3s ease-in-out 1.6s infinite;
         }
 
-        @keyframes fadeIn {
-            to { opacity: 1; }
-        }
+        @keyframes fadeIn { to { opacity: 1; } }
 
         @keyframes blink {
             0%, 100% { opacity: 1; }
-            50% { opacity: 0.4; }
+            50% { opacity: 0.35; }
         }
 
         .preloader-bar {
-            width: 220px;
+            width: 240px;
             height: 3px;
-            background: rgba(212, 175, 55, 0.15);
-            border-radius: 3px;
-            margin-top: 1.5rem;
+            background: rgba(212, 175, 55, 0.12);
+            border-radius: 4px;
+            margin-top: 1.6rem;
             overflow: hidden;
             opacity: 0;
-            animation: fadeIn 0.5s ease 1s forwards;
+            animation: fadeIn 0.5s ease 1.1s forwards;
         }
 
         .preloader-bar-inner {
             height: 100%;
             width: 0;
             background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold));
-            border-radius: 3px;
-            animation: loadBar 2.2s ease-in-out 1.2s forwards;
+            border-radius: 4px;
+            animation: loadBar 2.4s cubic-bezier(0.22, 1, 0.36, 1) 1.3s forwards;
+            box-shadow: 0 0 12px rgba(212,175,55,0.6);
         }
 
-        @keyframes loadBar {
-            to { width: 100%; }
+        @keyframes loadBar { to { width: 100%; } }
+
+        /* Floating particles for preloader */
+        .preloader-particles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0;
+            animation: floatParticle 4s ease-in-out infinite;
+        }
+
+        @keyframes floatParticle {
+            0% { opacity: 0; transform: translateY(100vh) scale(0); }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.5; }
+            100% { opacity: 0; transform: translateY(-20vh) scale(1.2); }
         }
 
         /* ===== BACKGROUND ===== */
@@ -167,52 +193,92 @@
             position: absolute;
             inset: 0;
             background: url('https://bohpts.ru/YCH4YfxJz4VGrdOpXWFGOLE3Q1uQcZcn7Vl1K1ri.webp') center/cover no-repeat;
-            filter: brightness(0.45) contrast(1.15) saturate(1.1);
-            transform: scale(1.05);
-            animation: bgMove 30s ease-in-out infinite alternate;
+            filter: brightness(0.42) contrast(1.18) saturate(1.15);
+            transform: scale(1.08);
+            animation: bgMove 35s ease-in-out infinite alternate;
         }
 
         @keyframes bgMove {
-            from { transform: scale(1.05) translate(0, 0); }
-            to { transform: scale(1.12) translate(-1%, -1%); }
+            from { transform: scale(1.08) translate(0, 0); }
+            to { transform: scale(1.15) translate(-1.5%, -1%); }
         }
 
         .bg-overlay {
             position: absolute;
             inset: 0;
-            background: 
-                linear-gradient(180deg, rgba(5,5,8,0.7) 0%, rgba(5,5,8,0.4) 40%, rgba(5,5,8,0.85) 100%),
-                radial-gradient(ellipse at 50% 0%, rgba(139,0,0,0.15) 0%, transparent 60%);
+            background:
+                linear-gradient(180deg, rgba(5,5,8,0.75) 0%, rgba(5,5,8,0.35) 45%, rgba(5,5,8,0.9) 100%),
+                radial-gradient(ellipse at 50% 0%, rgba(139,0,0,0.18) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 80%, rgba(212,175,55,0.06) 0%, transparent 40%);
             z-index: -1;
+        }
+
+        /* Ambient floating orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.25;
+            pointer-events: none;
+            z-index: -1;
+            animation: orbFloat 18s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(212,175,55,0.4), transparent 70%);
+            top: 10%; left: -10%;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 350px; height: 350px;
+            background: radial-gradient(circle, rgba(139,0,0,0.35), transparent 70%);
+            bottom: 15%; right: -5%;
+            animation-delay: -6s;
+            animation-duration: 22s;
+        }
+
+        .orb-3 {
+            width: 280px; height: 280px;
+            background: radial-gradient(circle, rgba(212,175,55,0.25), transparent 70%);
+            top: 50%; left: 60%;
+            animation-delay: -12s;
+            animation-duration: 25s;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(40px, -30px) scale(1.1); }
+            66% { transform: translate(-30px, 40px) scale(0.95); }
         }
 
         /* ===== HEADER ===== */
         header {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
+            top: 0; left: 0; right: 0;
             z-index: 1000;
-            padding: 0.8rem 1.5rem;
-            background: rgba(5, 5, 12, 0.85);
-            backdrop-filter: blur(16px);
+            padding: 0.75rem 1.4rem;
+            background: rgba(5, 5, 12, 0.82);
+            backdrop-filter: blur(18px);
             border-bottom: 1px solid var(--glass-border);
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 1rem;
-            transition: background 0.3s;
+            transition: all 0.35s;
         }
 
         header.scrolled {
             background: rgba(5, 5, 12, 0.95);
-            box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+            box-shadow: 0 6px 40px rgba(0,0,0,0.55);
+            padding: 0.55rem 1.4rem;
         }
 
         .header-left {
             display: flex;
             align-items: center;
-            gap: 1.2rem;
+            gap: 1.1rem;
             flex-shrink: 0;
         }
 
@@ -221,29 +287,30 @@
             align-items: center;
             gap: 0.4rem;
             padding: 0.45rem 1rem;
-            background: linear-gradient(135deg, rgba(212,175,55,0.15), rgba(166,124,0,0.1));
+            background: linear-gradient(135deg, rgba(212,175,55,0.12), rgba(166,124,0,0.08));
             border: 1px solid rgba(212,175,55,0.4);
             color: var(--gold-light);
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 600;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.04em;
             text-decoration: none;
             border-radius: 6px;
-            transition: all 0.3s;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
             white-space: nowrap;
+            cursor: pointer;
         }
 
         .btn-cp:hover {
-            background: linear-gradient(135deg, rgba(212,175,55,0.3), rgba(166,124,0,0.2));
+            background: linear-gradient(135deg, rgba(212,175,55,0.28), rgba(166,124,0,0.18));
             border-color: var(--gold);
-            box-shadow: 0 0 20px rgba(212,175,55,0.25);
-            transform: translateY(-1px);
+            box-shadow: 0 0 22px rgba(212,175,55,0.3);
+            transform: translateY(-2px);
         }
 
         .logo {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.6rem;
+            font-size: 1.55rem;
             font-weight: 800;
             letter-spacing: 0.12em;
             text-decoration: none;
@@ -259,23 +326,29 @@
             color: transparent;
             animation: shine 4s linear infinite;
             display: inline-block;
+            transition: filter 0.3s;
+        }
+
+        .logo:hover span {
+            filter: drop-shadow(0 0 12px rgba(212,175,55,0.7));
         }
 
         .logo::after {
             content: '';
             position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 100%;
-            height: 2px;
+            bottom: -3px; left: 0;
+            width: 100%; height: 2px;
             background: linear-gradient(90deg, transparent, var(--gold), transparent);
-            opacity: 0.7;
+            opacity: 0.6;
+            transition: opacity 0.3s;
         }
+
+        .logo:hover::after { opacity: 1; }
 
         nav {
             display: flex;
             align-items: center;
-            gap: 0.35rem;
+            gap: 0.3rem;
             flex-wrap: wrap;
             justify-content: center;
         }
@@ -291,33 +364,33 @@
             transition: all 0.25s;
             position: relative;
             white-space: nowrap;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: inherit;
         }
 
         .nav-link:hover {
             color: var(--gold-light);
-            background: rgba(212,175,55,0.08);
+            background: rgba(212,175,55,0.1);
         }
 
         .nav-link::after {
             content: '';
             position: absolute;
-            bottom: 2px;
-            left: 50%;
-            width: 0;
-            height: 2px;
+            bottom: 2px; left: 50%;
+            width: 0; height: 2px;
             background: var(--gold);
-            transition: all 0.3s;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
             transform: translateX(-50%);
         }
 
-        .nav-link:hover::after {
-            width: 60%;
-        }
+        .nav-link:hover::after { width: 65%; }
 
         .lang-switcher {
             display: flex;
-            gap: 0.25rem;
-            margin-left: 0.5rem;
+            gap: 0.2rem;
+            margin-left: 0.4rem;
         }
 
         .lang-btn {
@@ -325,9 +398,9 @@
             border: 1px solid transparent;
             color: var(--text-muted);
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             font-weight: 600;
-            padding: 0.3rem 0.5rem;
+            padding: 0.28rem 0.48rem;
             border-radius: 4px;
             cursor: pointer;
             transition: all 0.2s;
@@ -336,8 +409,8 @@
         .lang-btn:hover,
         .lang-btn.active {
             color: var(--gold);
-            border-color: rgba(212,175,55,0.4);
-            background: rgba(212,175,55,0.1);
+            border-color: rgba(212,175,55,0.45);
+            background: rgba(212,175,55,0.12);
         }
 
         .mobile-toggle {
@@ -345,7 +418,7 @@
             background: none;
             border: none;
             color: var(--gold);
-            font-size: 1.6rem;
+            font-size: 1.55rem;
             cursor: pointer;
             padding: 0.3rem;
         }
@@ -366,77 +439,115 @@
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            padding: 0.4rem 1.2rem;
-            background: rgba(196, 30, 58, 0.2);
-            border: 1px solid rgba(196, 30, 58, 0.5);
+            padding: 0.42rem 1.25rem;
+            background: rgba(196, 30, 58, 0.18);
+            border: 1px solid rgba(196, 30, 58, 0.45);
             border-radius: 50px;
             font-size: 0.85rem;
             font-weight: 600;
-            color: #ff6b6b;
-            margin-bottom: 1.5rem;
-            animation: fadeUp 0.8s ease 0.2s both;
+            color: #ff7b7b;
+            margin-bottom: 1.6rem;
+            animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+            box-shadow: 0 0 20px rgba(196,30,58,0.15);
         }
 
         .hero-badge .dot {
-            width: 8px;
-            height: 8px;
+            width: 8px; height: 8px;
             background: #ff3b3b;
             border-radius: 50%;
-            animation: pulse 1.5s ease-in-out infinite;
+            animation: pulse 1.4s ease-in-out infinite;
+            box-shadow: 0 0 8px #ff3b3b;
         }
 
         @keyframes pulse {
             0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.5; transform: scale(1.3); }
+            50% { opacity: 0.45; transform: scale(1.35); }
         }
 
         .hero h1 {
             font-family: 'Orbitron', sans-serif;
-            font-size: clamp(2.4rem, 7vw, 4.2rem);
+            font-size: clamp(2.4rem, 7vw, 4.3rem);
             font-weight: 900;
             letter-spacing: 0.08em;
-            line-height: 1.15;
+            line-height: 1.12;
             margin-bottom: 1rem;
-            animation: fadeUp 0.8s ease 0.3s both;
+            animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
         }
 
         .hero h1 .gold {
-            background: linear-gradient(90deg, #a67c00, #f0d878, #d4af37);
+            background: linear-gradient(90deg, #a67c00, #f0d878, #d4af37, #f0d878);
             background-size: 200% auto;
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            animation: shine 3s linear infinite;
+            animation: shine 3.5s linear infinite;
+            filter: drop-shadow(0 0 20px rgba(212,175,55,0.35));
         }
 
         .hero-sub {
-            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            font-size: clamp(1.05rem, 2.4vw, 1.35rem);
             color: var(--text-muted);
-            max-width: 680px;
-            margin-bottom: 1.8rem;
+            max-width: 700px;
+            margin-bottom: 1.2rem;
             font-weight: 500;
-            animation: fadeUp 0.8s ease 0.4s both;
+            animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+        }
+
+        .protect-note {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.1rem;
+            background: rgba(212,175,55,0.08);
+            border: 1px solid rgba(212,175,55,0.25);
+            border-radius: 8px;
+            font-size: 0.92rem;
+            color: var(--gold-light);
+            margin-bottom: 1.8rem;
+            animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+        }
+
+        .protect-note svg {
+            width: 18px; height: 18px;
+            flex-shrink: 0;
         }
 
         .online-counter {
             display: inline-flex;
             align-items: center;
-            gap: 0.8rem;
-            padding: 0.7rem 1.6rem;
+            gap: 0.9rem;
+            padding: 0.75rem 1.7rem;
             background: var(--glass);
             border: 1px solid var(--glass-border);
-            border-radius: 12px;
-            margin-bottom: 2.2rem;
-            backdrop-filter: blur(10px);
-            animation: fadeUp 0.8s ease 0.5s both;
+            border-radius: 14px;
+            margin-bottom: 2.3rem;
+            backdrop-filter: blur(12px);
+            animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .online-counter::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(105deg, transparent 40%, rgba(212,175,55,0.08) 50%, transparent 60%);
+            animation: shimmer 3.5s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
         }
 
         .online-counter .number {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.8rem;
+            font-size: 1.85rem;
             font-weight: 700;
             color: var(--gold-light);
-            text-shadow: 0 0 20px rgba(212,175,55,0.4);
+            text-shadow: 0 0 22px rgba(212,175,55,0.45);
+            position: relative;
         }
 
         .online-counter .label {
@@ -444,12 +555,13 @@
             color: var(--text-muted);
             text-align: left;
             line-height: 1.3;
+            position: relative;
         }
 
         .online-counter .label strong {
             color: var(--text);
             display: block;
-            font-size: 1rem;
+            font-size: 1.02rem;
         }
 
         .hero-cta {
@@ -457,34 +569,47 @@
             flex-wrap: wrap;
             gap: 1rem;
             justify-content: center;
-            animation: fadeUp 0.8s ease 0.6s both;
+            animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both;
         }
 
         .btn {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            padding: 0.9rem 1.8rem;
+            gap: 0.55rem;
+            padding: 0.95rem 1.9rem;
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 600;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.05em;
             text-decoration: none;
-            border-radius: 8px;
-            transition: all 0.3s;
+            border-radius: 9px;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
             cursor: pointer;
             border: none;
+            position: relative;
+            overflow: hidden;
         }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.15) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.5s;
+        }
+
+        .btn:hover::before { transform: translateX(100%); }
 
         .btn-primary {
             background: linear-gradient(135deg, #d4af37, #a67c00);
             color: #0a0a0f;
-            box-shadow: 0 4px 25px rgba(212,175,55,0.35);
+            box-shadow: 0 5px 28px rgba(212,175,55,0.4);
         }
 
         .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 35px rgba(212,175,55,0.5);
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 10px 40px rgba(212,175,55,0.55);
             background: linear-gradient(135deg, #f0d878, #d4af37);
         }
 
@@ -495,107 +620,114 @@
         }
 
         .btn-secondary:hover {
-            background: rgba(212,175,55,0.1);
+            background: rgba(212,175,55,0.12);
             border-color: var(--gold);
-            transform: translateY(-3px);
-            box-shadow: 0 6px 25px rgba(212,175,55,0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 28px rgba(212,175,55,0.25);
         }
 
         @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(25px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        /* ===== FEATURES ===== */
+        /* ===== SECTIONS ===== */
         .section {
             padding: 5rem 1.5rem;
-            max-width: 1200px;
+            max-width: 1180px;
             margin: 0 auto;
         }
 
         .section-title {
             font-family: 'Orbitron', sans-serif;
-            font-size: clamp(1.6rem, 4vw, 2.2rem);
+            font-size: clamp(1.55rem, 4vw, 2.15rem);
             font-weight: 700;
             text-align: center;
-            margin-bottom: 0.6rem;
+            margin-bottom: 0.55rem;
             letter-spacing: 0.06em;
         }
 
-        .section-title .gold {
-            color: var(--gold);
-        }
+        .section-title .gold { color: var(--gold); }
 
         .section-sub {
             text-align: center;
             color: var(--text-muted);
-            max-width: 600px;
+            max-width: 580px;
             margin: 0 auto 3rem;
-            font-size: 1.1rem;
+            font-size: 1.08rem;
         }
 
         .features-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.5rem;
+            gap: 1.4rem;
         }
 
         .feature-card {
             background: var(--glass);
             border: 1px solid var(--glass-border);
             border-radius: 14px;
-            padding: 1.8rem 1.5rem;
-            backdrop-filter: blur(12px);
-            transition: all 0.35s;
+            padding: 1.75rem 1.45rem;
+            backdrop-filter: blur(14px);
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
             position: relative;
             overflow: hidden;
+            opacity: 0;
+            transform: translateY(25px);
+            animation: cardReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.05s; }
+        .feature-card:nth-child(2) { animation-delay: 0.12s; }
+        .feature-card:nth-child(3) { animation-delay: 0.19s; }
+        .feature-card:nth-child(4) { animation-delay: 0.26s; }
+        .feature-card:nth-child(5) { animation-delay: 0.33s; }
+        .feature-card:nth-child(6) { animation-delay: 0.4s; }
+
+        @keyframes cardReveal {
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .feature-card::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
+            top: 0; left: 0; right: 0;
             height: 3px;
             background: linear-gradient(90deg, transparent, var(--gold), transparent);
             opacity: 0;
-            transition: opacity 0.3s;
+            transition: opacity 0.35s;
         }
 
         .feature-card:hover {
-            transform: translateY(-6px);
-            border-color: rgba(212,175,55,0.45);
-            box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 30px rgba(212,175,55,0.1);
+            transform: translateY(-8px);
+            border-color: rgba(212,175,55,0.5);
+            box-shadow: 0 16px 50px rgba(0,0,0,0.45), 0 0 35px rgba(212,175,55,0.12);
         }
 
-        .feature-card:hover::before {
-            opacity: 1;
-        }
+        .feature-card:hover::before { opacity: 1; }
 
         .feature-icon {
-            font-size: 2.2rem;
-            margin-bottom: 1rem;
+            font-size: 2.1rem;
+            margin-bottom: 0.9rem;
             display: block;
+            transition: transform 0.35s;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.15) rotate(-5deg);
         }
 
         .feature-card h3 {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.15rem;
+            font-size: 1.12rem;
             font-weight: 600;
-            margin-bottom: 0.6rem;
+            margin-bottom: 0.55rem;
             color: var(--gold-light);
         }
 
         .feature-card p {
             color: var(--text-muted);
-            font-size: 0.98rem;
+            font-size: 0.96rem;
             line-height: 1.55;
         }
 
@@ -604,65 +736,60 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 1.5rem;
-            margin-top: 1rem;
+            margin-top: 0.5rem;
         }
 
         .server-card {
             background: var(--glass);
             border: 1px solid var(--glass-border);
             border-radius: 16px;
-            padding: 2rem;
+            padding: 2.1rem 1.8rem;
             text-align: center;
-            backdrop-filter: blur(12px);
-            transition: all 0.35s;
+            backdrop-filter: blur(14px);
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
             position: relative;
             overflow: hidden;
         }
 
-        .server-card.light {
-            border-color: rgba(240, 216, 120, 0.35);
-        }
-
-        .server-card.dark {
-            border-color: rgba(139, 0, 0, 0.4);
-        }
+        .server-card.light { border-color: rgba(240, 216, 120, 0.38); }
+        .server-card.dark { border-color: rgba(139, 0, 0, 0.42); }
 
         .server-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 45px rgba(0,0,0,0.45);
+            transform: translateY(-7px) scale(1.02);
+            box-shadow: 0 18px 50px rgba(0,0,0,0.5);
         }
 
         .server-card h3 {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
+            font-size: 1.45rem;
+            margin-bottom: 0.4rem;
         }
 
         .server-card.light h3 { color: var(--gold-light); }
         .server-card.dark h3 { color: #ff6b6b; }
 
         .server-card .rate {
-            font-size: 2.2rem;
+            font-size: 2.3rem;
             font-weight: 700;
             font-family: 'Orbitron', sans-serif;
-            margin: 0.8rem 0;
+            margin: 0.7rem 0;
         }
 
-        .server-card.light .rate { color: var(--gold); }
-        .server-card.dark .rate { color: #ff4d4d; }
+        .server-card.light .rate { color: var(--gold); text-shadow: 0 0 20px rgba(212,175,55,0.4); }
+        .server-card.dark .rate { color: #ff4d4d; text-shadow: 0 0 20px rgba(255,77,77,0.35); }
 
         .server-card p {
             color: var(--text-muted);
             font-size: 0.95rem;
         }
 
-        /* ===== CTA BLOCK ===== */
+        /* ===== CTA ===== */
         .cta-block {
             text-align: center;
-            padding: 4rem 1.5rem;
+            padding: 3.8rem 1.5rem;
             margin: 2rem auto;
-            max-width: 900px;
-            background: linear-gradient(135deg, rgba(212,175,55,0.08), rgba(139,0,0,0.08));
+            max-width: 880px;
+            background: linear-gradient(135deg, rgba(212,175,55,0.09), rgba(139,0,0,0.09));
             border: 1px solid var(--glass-border);
             border-radius: 20px;
             position: relative;
@@ -673,29 +800,31 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at 50% 50%, rgba(212,175,55,0.1) 0%, transparent 70%);
+            background: radial-gradient(circle at 50% 50%, rgba(212,175,55,0.12) 0%, transparent 65%);
             pointer-events: none;
         }
 
         .cta-block h2 {
             font-family: 'Orbitron', sans-serif;
-            font-size: clamp(1.5rem, 3.5vw, 2rem);
-            margin-bottom: 1rem;
+            font-size: clamp(1.45rem, 3.5vw, 1.95rem);
+            margin-bottom: 0.9rem;
+            position: relative;
         }
 
         .cta-block p {
             color: var(--text-muted);
-            margin-bottom: 1.8rem;
-            font-size: 1.1rem;
+            margin-bottom: 1.7rem;
+            font-size: 1.08rem;
+            position: relative;
         }
 
         /* ===== FOOTER ===== */
         footer {
-            padding: 2.5rem 1.5rem;
+            padding: 2.4rem 1.5rem;
             text-align: center;
             border-top: 1px solid var(--glass-border);
-            background: rgba(5,5,12,0.9);
-            margin-top: 3rem;
+            background: rgba(5,5,12,0.92);
+            margin-top: 2.5rem;
         }
 
         footer p {
@@ -705,30 +834,124 @@
 
         footer .logo-footer {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             font-weight: 700;
             color: var(--gold);
-            margin-bottom: 0.8rem;
+            margin-bottom: 0.7rem;
             letter-spacing: 0.1em;
         }
 
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(8px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.35s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: linear-gradient(160deg, #12121c 0%, #0a0a12 100%);
+            border: 1px solid rgba(212,175,55,0.35);
+            border-radius: 18px;
+            padding: 2.4rem 2rem;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 25px 80px rgba(0,0,0,0.6), 0 0 40px rgba(212,175,55,0.1);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-icon {
+            width: 64px; height: 64px;
+            margin: 0 auto 1.3rem;
+            background: linear-gradient(135deg, rgba(212,175,55,0.2), rgba(166,124,0,0.1));
+            border: 1px solid rgba(212,175,55,0.4);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            animation: iconPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(212,175,55,0.3); }
+            50% { box-shadow: 0 0 0 12px rgba(212,175,55,0); }
+        }
+
+        .modal h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.35rem;
+            color: var(--gold-light);
+            margin-bottom: 1rem;
+            letter-spacing: 0.04em;
+        }
+
+        .modal p {
+            color: var(--text-muted);
+            font-size: 1.02rem;
+            line-height: 1.6;
+            margin-bottom: 1.1rem;
+        }
+
+        .modal .highlight {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .modal-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            margin-top: 1.6rem;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem; right: 1.1rem;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: color 0.2s;
+            line-height: 1;
+        }
+
+        .modal-close:hover { color: var(--gold); }
+
         /* ===== MOBILE ===== */
         @media (max-width: 900px) {
-            .mobile-toggle {
-                display: block;
-            }
+            .mobile-toggle { display: block; }
 
             nav {
                 position: fixed;
-                top: 60px;
-                left: 0;
-                right: 0;
+                top: 58px; left: 0; right: 0;
                 background: rgba(5,5,12,0.97);
                 flex-direction: column;
                 padding: 1rem;
-                gap: 0.3rem;
+                gap: 0.25rem;
                 border-bottom: 1px solid var(--glass-border);
-                transform: translateY(-120%);
+                transform: translateY(-130%);
                 opacity: 0;
                 transition: all 0.35s ease;
                 pointer-events: none;
@@ -743,7 +966,7 @@
             .nav-link {
                 width: 100%;
                 text-align: center;
-                padding: 0.7rem;
+                padding: 0.75rem;
             }
 
             .lang-switcher {
@@ -751,18 +974,9 @@
                 justify-content: center;
             }
 
-            .header-left {
-                gap: 0.8rem;
-            }
-
-            .btn-cp {
-                font-size: 0.7rem;
-                padding: 0.4rem 0.7rem;
-            }
-
-            .logo {
-                font-size: 1.3rem;
-            }
+            .header-left { gap: 0.7rem; }
+            .btn-cp { font-size: 0.68rem; padding: 0.38rem 0.65rem; }
+            .logo { font-size: 1.25rem; }
         }
 
         @media (max-width: 480px) {
@@ -771,23 +985,24 @@
                 width: 100%;
                 max-width: 300px;
             }
-
-            .btn {
-                width: 100%;
-                justify-content: center;
-            }
+            .btn { width: 100%; justify-content: center; }
+            .modal { padding: 2rem 1.4rem; }
         }
     </style>
 </head>
 <body>
     <!-- PRELOADER -->
     <div id="preloader">
+        <div class="preloader-particles" id="particles"></div>
         <div class="preloader-logo">BohPTS</div>
         <div class="preloader-loading">Loading....</div>
-        <div class="preloader-bar">
-            <div class="preloader-bar-inner"></div>
-        </div>
+        <div class="preloader-bar"><div class="preloader-bar-inner"></div></div>
     </div>
+
+    <!-- AMBIENT ORBS -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
 
     <!-- BACKGROUND -->
     <div class="bg-wrapper">
@@ -798,7 +1013,7 @@
     <!-- HEADER -->
     <header id="header">
         <div class="header-left">
-           
+            <button class="btn-cp" id="btnCp" data-i18n="cp">Личный Кабинет</button>
             <a href="/" class="logo"><span>BohPTS</span></a>
         </div>
 
@@ -806,9 +1021,9 @@
 
         <nav id="nav">
             <a href="/news" class="nav-link" data-i18n="nav_news">Новости</a>
-            <a href="/register" class="nav-link" data-i18n="nav_register">Регистрация</a>
+            <button class="nav-link" id="btnRegisterNav" data-i18n="nav_register">Регистрация</button>
             <a href="/info" class="nav-link" data-i18n="nav_info">О сервере</a>
-            <a href="/files" class="nav-link" data-i18n="nav_files">Скачать клиент</a>
+            <a href="https://bohpts.ru/BohPTS.exe" class="nav-link" data-i18n="nav_files" download>Скачать клиент</a>
             <a href="/forums" class="nav-link" data-i18n="nav_forum">Форум</a>
             <div class="lang-switcher">
                 <button class="lang-btn active" data-lang="ru">RU</button>
@@ -817,7 +1032,6 @@
                 <button class="lang-btn" data-lang="ua">UA</button>
                 <button class="lang-btn" data-lang="pt">BR</button>
             </div>
-             <a href="/cp" class="btn-cp" data-i18n="cp">Личный Кабинет</a>
         </nav>
     </header>
 
@@ -835,6 +1049,11 @@
             Interlude x20 с плавным переходом в High Five. Два сервера — Dark и Light. Новый клиент Samurai. Стабильность без зеркал.
         </p>
 
+        <div class="protect-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span data-i18n="protect_note">Регистрация и личный кабинет — в лаунчере (защита от блокировок)</span>
+        </div>
+
         <div class="online-counter">
             <div class="number">20 000+</div>
             <div class="label">
@@ -844,8 +1063,8 @@
         </div>
 
         <div class="hero-cta">
-            <a href="/register" class="btn btn-primary" data-i18n="cta_register">Создать аккаунт</a>
-            <a href="/files" class="btn btn-secondary" data-i18n="cta_download">Скачать клиент</a>
+            <button class="btn btn-primary" id="btnRegisterMain" data-i18n="cta_register">Создать аккаунт</button>
+            <a href="https://bohpts.ru/BohPTS.exe" class="btn btn-secondary" data-i18n="cta_download" download>Скачать лаунчер</a>
         </div>
     </section>
 
@@ -881,9 +1100,9 @@
                 <p data-i18n="f5_text">Огромное живое сообщество. Всегда есть с кем сражаться, торговать и объединяться в кланы.</p>
             </div>
             <div class="feature-card">
-                <span class="feature-icon">🎁</span>
-                <h3 data-i18n="f6_title">Бонусы старта</h3>
-                <p data-i18n="f6_text">Премиум, купоны на экипировку, руны опыта и многое другое для комфортного старта.</p>
+                <span class="feature-icon">🔒</span>
+                <h3 data-i18n="f6_title">Защита от блокировок</h3>
+                <p data-i18n="f6_text">Регистрация и личный кабинет перенесены в лаунчер — так проект защищён от блокировок и DDoS.</p>
             </div>
         </div>
     </section>
@@ -910,9 +1129,9 @@
     <!-- CTA -->
     <div class="cta-block">
         <h2 data-i18n="cta_title">Готов вступить в битву?</h2>
-        <p data-i18n="cta_text">Регистрация занимает меньше минуты. Скачай клиент и присоединяйся к тысячам игроков уже сегодня.</p>
+        <p data-i18n="cta_text">Скачай лаунчер — в нём регистрация, личный кабинет и все файлы. Быстро, удобно и защищено от блокировок.</p>
         <div class="hero-cta">
-            <a href="/register" class="btn btn-primary" data-i18n="cta_register">Создать аккаунт</a>
+            <a href="https://bohpts.ru/BohPTS.exe" class="btn btn-primary" data-i18n="cta_download_full" download>Скачать лаунчер BohPTS</a>
             <a href="/info" class="btn btn-secondary" data-i18n="cta_more">Подробнее о сервере</a>
         </div>
     </div>
@@ -920,24 +1139,55 @@
     <!-- FOOTER -->
     <footer>
         <div class="logo-footer">BohPTS</div>
-        <p data-i18n="footer">© 2026 BohPTS. Interlude x20 Dark & Light. Онлайн 20 000+. Работает без зеркал.</p>
+        <p data-i18n="footer">© 2026 BohPTS. Interlude x20 Dark & Light. Онлайн 20 000+. Работает без зеркал. Регистрация в лаунчере.</p>
     </footer>
 
+    <!-- MODAL: Registration / CP explanation -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <button class="modal-close" id="modalClose">×</button>
+            <div class="modal-icon">🔒</div>
+            <h3 data-i18n="modal_title">Регистрация в лаунчере</h3>
+            <p data-i18n="modal_text1">
+                Регистрация и личный кабинет <span class="highlight">перенесены в лаунчер</span> для защиты от блокировок и атак.
+            </p>
+            <p data-i18n="modal_text2">
+                Скачай лаунчер BohPTS — внутри ты сможешь создать аккаунт, войти в личный кабинет и скачать все необходимые файлы.
+            </p>
+            <div class="modal-actions">
+                <a href="https://bohpts.ru/BohPTS.exe" class="btn btn-primary" data-i18n="modal_btn" download>Скачать лаунчер</a>
+                <button class="btn btn-secondary" id="modalCancel" data-i18n="modal_cancel">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
     <script>
-        // ===== PRELOADER =====
+        // Particles in preloader
+        const particlesEl = document.getElementById('particles');
+        for (let i = 0; i < 18; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.animationDelay = Math.random() * 4 + 's';
+            p.style.animationDuration = (3 + Math.random() * 3) + 's';
+            p.style.width = p.style.height = (2 + Math.random() * 4) + 'px';
+            particlesEl.appendChild(p);
+        }
+
+        // Preloader
         window.addEventListener('load', () => {
             setTimeout(() => {
                 document.getElementById('preloader').classList.add('hide');
-            }, 2800);
+            }, 2900);
         });
 
-        // ===== HEADER SCROLL =====
+        // Header scroll
         const header = document.getElementById('header');
         window.addEventListener('scroll', () => {
             header.classList.toggle('scrolled', window.scrollY > 40);
         });
 
-        // ===== MOBILE MENU =====
+        // Mobile menu
         const mobileToggle = document.getElementById('mobileToggle');
         const nav = document.getElementById('nav');
         mobileToggle.addEventListener('click', () => {
@@ -945,15 +1195,33 @@
             mobileToggle.textContent = nav.classList.contains('open') ? '✕' : '☰';
         });
 
-        // Close mobile menu on link click
         document.querySelectorAll('.nav-link').forEach(link => {
             link.addEventListener('click', () => {
-                nav.classList.remove('open');
-                mobileToggle.textContent = '☰';
+                if (link.tagName === 'A') {
+                    nav.classList.remove('open');
+                    mobileToggle.textContent = '☰';
+                }
             });
         });
 
-        // ===== i18n =====
+        // Modal
+        const modal = document.getElementById('modal');
+        const openModal = () => modal.classList.add('active');
+        const closeModal = () => modal.classList.remove('active');
+
+        document.getElementById('btnRegisterMain').addEventListener('click', openModal);
+        document.getElementById('btnRegisterNav').addEventListener('click', openModal);
+        document.getElementById('btnCp').addEventListener('click', openModal);
+        document.getElementById('modalClose').addEventListener('click', closeModal);
+        document.getElementById('modalCancel').addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // i18n
         const translations = {
             ru: {
                 cp: "Личный Кабинет",
@@ -965,10 +1233,12 @@
                 badge: "LIVE • Interlude x20 Dark & Light",
                 hero_title: "Легенда возвращается",
                 hero_sub: "Interlude x20 с плавным переходом в High Five. Два сервера — Dark и Light. Новый клиент Samurai. Стабильность без зеркал.",
+                protect_note: "Регистрация и личный кабинет — в лаунчере (защита от блокировок)",
                 online_label: "Онлайн",
                 online_sub: "игроков прямо сейчас",
                 cta_register: "Создать аккаунт",
-                cta_download: "Скачать клиент",
+                cta_download: "Скачать лаунчер",
+                cta_download_full: "Скачать лаунчер BohPTS",
                 why_title: "Почему BohPTS",
                 why_sub: "Всё, что нужно для настоящей Lineage 2 — без компромиссов",
                 f1_title: "Dark & Light",
@@ -981,16 +1251,21 @@
                 f4_text: "Официальный проект. Стабильная работа без необходимости зеркал. Один адрес — и ты в игре.",
                 f5_title: "20 000+ онлайн",
                 f5_text: "Огромное живое сообщество. Всегда есть с кем сражаться, торговать и объединяться в кланы.",
-                f6_title: "Бонусы старта",
-                f6_text: "Премиум, купоны на экипировку, руны опыта и многое другое для комфортного старта.",
+                f6_title: "Защита от блокировок",
+                f6_text: "Регистрация и личный кабинет перенесены в лаунчер — так проект защищён от блокировок и DDoS.",
                 servers_title: "Серверы",
                 servers_sub: "Выбери свою сторону",
                 server_light: "Светлая сторона. Interlude → High Five. Старт 20 ноября.",
                 server_dark: "Тёмная сторона. Interlude → High Five. Старт 20 ноября.",
                 cta_title: "Готов вступить в битву?",
-                cta_text: "Регистрация занимает меньше минуты. Скачай клиент и присоединяйся к тысячам игроков уже сегодня.",
+                cta_text: "Скачай лаунчер — в нём регистрация, личный кабинет и все файлы. Быстро, удобно и защищено от блокировок.",
                 cta_more: "Подробнее о сервере",
-                footer: "© 2026 BohPTS. Interlude x20 Dark & Light. Онлайн 20 000+. Работает без зеркал."
+                footer: "© 2026 BohPTS. Interlude x20 Dark & Light. Онлайн 20 000+. Работает без зеркал. Регистрация в лаунчере.",
+                modal_title: "Регистрация в лаунчере",
+                modal_text1: "Регистрация и личный кабинет перенесены в лаунчер для защиты от блокировок и атак.",
+                modal_text2: "Скачай лаунчер BohPTS — внутри ты сможешь создать аккаунт, войти в личный кабинет и скачать все необходимые файлы.",
+                modal_btn: "Скачать лаунчер",
+                modal_cancel: "Закрыть"
             },
             en: {
                 cp: "Personal Cabinet",
@@ -1002,10 +1277,12 @@
                 badge: "LIVE • Interlude x20 Dark & Light",
                 hero_title: "The Legend Returns",
                 hero_sub: "Interlude x20 with smooth transition to High Five. Two servers — Dark and Light. New Samurai client. Stable, no mirrors needed.",
+                protect_note: "Registration & personal cabinet are in the launcher (anti-block protection)",
                 online_label: "Online",
                 online_sub: "players right now",
                 cta_register: "Create Account",
-                cta_download: "Download Client",
+                cta_download: "Download Launcher",
+                cta_download_full: "Download BohPTS Launcher",
                 why_title: "Why BohPTS",
                 why_sub: "Everything you need for real Lineage 2 — no compromises",
                 f1_title: "Dark & Light",
@@ -1018,16 +1295,21 @@
                 f4_text: "Official project. Stable work without the need for mirrors. One address — and you're in the game.",
                 f5_title: "20 000+ Online",
                 f5_text: "Huge living community. Always someone to fight, trade and unite in clans with.",
-                f6_title: "Start Bonuses",
-                f6_text: "Premium, equipment coupons, exp runes and much more for a comfortable start.",
+                f6_title: "Anti-block Protection",
+                f6_text: "Registration and personal cabinet moved to the launcher — this protects the project from blocks and DDoS.",
                 servers_title: "Servers",
                 servers_sub: "Choose your side",
                 server_light: "Light side. Interlude → High Five. Launch November 20.",
                 server_dark: "Dark side. Interlude → High Five. Launch November 20.",
                 cta_title: "Ready to join the battle?",
-                cta_text: "Registration takes less than a minute. Download the client and join thousands of players today.",
+                cta_text: "Download the launcher — registration, personal cabinet and all files are inside. Fast, convenient and protected from blocks.",
                 cta_more: "More about the server",
-                footer: "© 2026 BohPTS. Interlude x20 Dark & Light. 20 000+ online. Works without mirrors."
+                footer: "© 2026 BohPTS. Interlude x20 Dark & Light. 20 000+ online. Works without mirrors. Registration in launcher.",
+                modal_title: "Registration in Launcher",
+                modal_text1: "Registration and personal cabinet have been moved to the launcher for protection against blocks and attacks.",
+                modal_text2: "Download the BohPTS launcher — inside you can create an account, log into your personal cabinet and download all necessary files.",
+                modal_btn: "Download Launcher",
+                modal_cancel: "Close"
             },
             es: {
                 cp: "Panel Personal",
@@ -1039,10 +1321,12 @@
                 badge: "LIVE • Interlude x20 Dark & Light",
                 hero_title: "La leyenda regresa",
                 hero_sub: "Interlude x20 con transición suave a High Five. Dos servidores — Dark y Light. Nuevo cliente Samurai. Estable, sin espejos.",
+                protect_note: "Registro y panel personal están en el launcher (protección anti-bloqueos)",
                 online_label: "En línea",
                 online_sub: "jugadores ahora mismo",
                 cta_register: "Crear cuenta",
-                cta_download: "Descargar cliente",
+                cta_download: "Descargar launcher",
+                cta_download_full: "Descargar launcher BohPTS",
                 why_title: "Por qué BohPTS",
                 why_sub: "Todo lo que necesitas para un Lineage 2 real — sin compromisos",
                 f1_title: "Dark & Light",
@@ -1055,16 +1339,21 @@
                 f4_text: "Proyecto oficial. Funciona de forma estable sin necesidad de espejos. Una dirección — y estás en el juego.",
                 f5_title: "20 000+ en línea",
                 f5_text: "Gran comunidad viva. Siempre hay con quién pelear, comerciar y unirse en clanes.",
-                f6_title: "Bonos de inicio",
-                f6_text: "Premium, cupones de equipo, runas de experiencia y mucho más para un comienzo cómodo.",
+                f6_title: "Protección anti-bloqueos",
+                f6_text: "Registro y panel personal movidos al launcher — así el proyecto está protegido de bloqueos y DDoS.",
                 servers_title: "Servidores",
                 servers_sub: "Elige tu lado",
                 server_light: "Lado de la Luz. Interlude → High Five. Lanzamiento 20 de noviembre.",
                 server_dark: "Lado Oscuro. Interlude → High Five. Lanzamiento 20 de noviembre.",
                 cta_title: "¿Listo para unirte a la batalla?",
-                cta_text: "El registro toma menos de un minuto. Descarga el cliente y únete a miles de jugadores hoy.",
+                cta_text: "Descarga el launcher — registro, panel personal y todos los archivos están dentro. Rápido, cómodo y protegido de bloqueos.",
                 cta_more: "Más sobre el servidor",
-                footer: "© 2026 BohPTS. Interlude x20 Dark & Light. 20 000+ en línea. Funciona sin espejos."
+                footer: "© 2026 BohPTS. Interlude x20 Dark & Light. 20 000+ en línea. Funciona sin espejos. Registro en el launcher.",
+                modal_title: "Registro en el launcher",
+                modal_text1: "El registro y el panel personal se han trasladado al launcher para proteger contra bloqueos y ataques.",
+                modal_text2: "Descarga el launcher BohPTS — dentro podrás crear una cuenta, entrar al panel personal y descargar todos los archivos necesarios.",
+                modal_btn: "Descargar launcher",
+                modal_cancel: "Cerrar"
             },
             ua: {
                 cp: "Особистий Кабінет",
@@ -1076,10 +1365,12 @@
                 badge: "LIVE • Interlude x20 Dark & Light",
                 hero_title: "Легенда повертається",
                 hero_sub: "Interlude x20 з плавним переходом до High Five. Два сервери — Dark і Light. Новий клієнт Samurai. Стабільність без дзеркал.",
+                protect_note: "Реєстрація та особистий кабінет — у лаунчері (захист від блокувань)",
                 online_label: "Онлайн",
                 online_sub: "гравців прямо зараз",
                 cta_register: "Створити акаунт",
-                cta_download: "Завантажити клієнт",
+                cta_download: "Завантажити лаунчер",
+                cta_download_full: "Завантажити лаунчер BohPTS",
                 why_title: "Чому BohPTS",
                 why_sub: "Все, що потрібно для справжньої Lineage 2 — без компромісів",
                 f1_title: "Dark & Light",
@@ -1092,16 +1383,21 @@
                 f4_text: "Офіційний проєкт. Стабільна робота без потреби в дзеркалах. Одна адреса — і ти в грі.",
                 f5_title: "20 000+ онлайн",
                 f5_text: "Величезна жива спільнота. Завжди є з ким битися, торгувати та об'єднуватися в клани.",
-                f6_title: "Бонуси старту",
-                f6_text: "Преміум, купони на екіпіровку, руни досвіду та багато іншого для комфортного старту.",
+                f6_title: "Захист від блокувань",
+                f6_text: "Реєстрація та особистий кабінет перенесені в лаунчер — так проєкт захищений від блокувань та DDoS.",
                 servers_title: "Сервери",
                 servers_sub: "Обери свою сторону",
                 server_light: "Світла сторона. Interlude → High Five. Старт 20 листопада.",
                 server_dark: "Темна сторона. Interlude → High Five. Старт 20 листопада.",
                 cta_title: "Готовий вступити в битву?",
-                cta_text: "Реєстрація займає менше хвилини. Завантаж клієнт і приєднуйся до тисяч гравців вже сьогодні.",
+                cta_text: "Завантаж лаунчер — у ньому реєстрація, особистий кабінет і всі файли. Швидко, зручно і захищено від блокувань.",
                 cta_more: "Детальніше про сервер",
-                footer: "© 2026 BohPTS. Interlude x20 Dark & Light. Онлайн 20 000+. Працює без дзеркал."
+                footer: "© 2026 BohPTS. Interlude x20 Dark & Light. Онлайн 20 000+. Працює без дзеркал. Реєстрація в лаунчері.",
+                modal_title: "Реєстрація в лаунчері",
+                modal_text1: "Реєстрація та особистий кабінет перенесені в лаунчер для захисту від блокувань та атак.",
+                modal_text2: "Завантаж лаунчер BohPTS — всередині ти зможеш створити акаунт, увійти в особистий кабінет і завантажити всі необхідні файли.",
+                modal_btn: "Завантажити лаунчер",
+                modal_cancel: "Закрити"
             },
             pt: {
                 cp: "Painel Pessoal",
@@ -1113,10 +1409,12 @@
                 badge: "LIVE • Interlude x20 Dark & Light",
                 hero_title: "A lenda retorna",
                 hero_sub: "Interlude x20 com transição suave para High Five. Dois servidores — Dark e Light. Novo cliente Samurai. Estável, sem espelhos.",
+                protect_note: "Registro e painel pessoal estão no launcher (proteção anti-bloqueios)",
                 online_label: "Online",
                 online_sub: "jogadores agora",
                 cta_register: "Criar conta",
-                cta_download: "Baixar cliente",
+                cta_download: "Baixar launcher",
+                cta_download_full: "Baixar launcher BohPTS",
                 why_title: "Por que BohPTS",
                 why_sub: "Tudo o que você precisa para um Lineage 2 de verdade — sem compromissos",
                 f1_title: "Dark & Light",
@@ -1129,16 +1427,21 @@
                 f4_text: "Projeto oficial. Funciona de forma estável sem necessidade de espelhos. Um endereço — e você está no jogo.",
                 f5_title: "20 000+ online",
                 f5_text: "Grande comunidade viva. Sempre tem com quem lutar, negociar e se unir em clãs.",
-                f6_title: "Bônus de início",
-                f6_text: "Premium, cupons de equipamento, runas de experiência e muito mais para um começo confortável.",
+                f6_title: "Proteção anti-bloqueios",
+                f6_text: "Registro e painel pessoal movidos para o launcher — assim o projeto fica protegido de bloqueios e DDoS.",
                 servers_title: "Servidores",
                 servers_sub: "Escolha seu lado",
                 server_light: "Lado da Luz. Interlude → High Five. Lançamento 20 de novembro.",
                 server_dark: "Lado Sombrio. Interlude → High Five. Lançamento 20 de novembro.",
                 cta_title: "Pronto para entrar na batalha?",
-                cta_text: "O registro leva menos de um minuto. Baixe o cliente e junte-se a milhares de jogadores hoje.",
+                cta_text: "Baixe o launcher — registro, painel pessoal e todos os arquivos estão dentro. Rápido, conveniente e protegido de bloqueios.",
                 cta_more: "Mais sobre o servidor",
-                footer: "© 2026 BohPTS. Interlude x20 Dark & Light. 20 000+ online. Funciona sem espelhos."
+                footer: "© 2026 BohPTS. Interlude x20 Dark & Light. 20 000+ online. Funciona sem espelhos. Registro no launcher.",
+                modal_title: "Registro no launcher",
+                modal_text1: "O registro e o painel pessoal foram movidos para o launcher para proteção contra bloqueios e ataques.",
+                modal_text2: "Baixe o launcher BohPTS — dentro você poderá criar uma conta, entrar no painel pessoal e baixar todos os arquivos necessários.",
+                modal_btn: "Baixar launcher",
+                modal_cancel: "Fechar"
             }
         };
 
@@ -1146,8 +1449,32 @@
             const t = translations[lang] || translations.ru;
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
-                if (t[key]) el.textContent = t[key];
+                if (t[key]) {
+                    if (el.querySelector('.highlight')) {
+                        // keep structure for modal text with highlight
+                        el.innerHTML = t[key].replace(
+                            /(перенесены в лаунчер|moved to the launcher|trasladado al launcher|перенесені в лаунчер|movidos para o launcher)/i,
+                            '<span class="highlight">$1</span>'
+                        );
+                    } else {
+                        el.textContent = t[key];
+                    }
+                }
             });
+            // Special handling for modal_text1 to keep highlight
+            const modalText1 = document.querySelector('[data-i18n="modal_text1"]');
+            if (modalText1 && t.modal_text1) {
+                const map = {
+                    ru: 'перенесены в лаунчер',
+                    en: 'moved to the launcher',
+                    es: 'trasladado al launcher',
+                    ua: 'перенесені в лаунчер',
+                    pt: 'movidos para o launcher'
+                };
+                const phrase = map[lang] || map.ru;
+                modalText1.innerHTML = t.modal_text1.replace(phrase, `<span class="highlight">${phrase}</span>`);
+            }
+
             document.documentElement.lang = lang === 'ua' ? 'uk' : (lang === 'pt' ? 'pt-BR' : lang);
             document.querySelectorAll('.lang-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.lang === lang);
@@ -1159,7 +1486,6 @@
             btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
         });
 
-        // Init language
         const savedLang = localStorage.getItem('bohpts_lang') || 'ru';
         setLanguage(savedLang);
     </script>
